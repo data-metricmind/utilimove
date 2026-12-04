@@ -16,7 +16,7 @@
 const NOTIFY = ["malick@exemple.fr", "cedric@exemple.fr"]; // e-mails prévenus à chaque demande
 
 const DEMANDES = [
-  "Reçue le", "Référence", "Statut", "Société", "SIREN/SIRET", "Adresse du siège", "Activité",
+  "Reçue le", "Référence", "Statut", "Société", "SIREN/SIRET", "Adresse professionnelle", "Activité",
   "Véhicule (id)", "Véhicule", "Début souhaité", "Durée (mois)",
   "Signataire", "Fonction", "E-mail", "Téléphone", "Message", "Loyer mensuel HT", "Loyer total HT", "Consentement RGPD", "Page"
 ];

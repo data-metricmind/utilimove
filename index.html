@@ -73,7 +73,7 @@ a.btn,a.btn:hover,button.btn{color:#0f2a44}
   <div class="wrap">
     <div class="copy">
       <h1 id="t-hero">Location longue durée d'utilitaires électriques pour les professionnels</h1>
-      <p class="lead">Des contrats à long terme, à partir de 3 mois, pour disposer d'un véhicule prêt à rouler sans immobiliser de trésorerie. Réservé aux entreprises.</p>
+      <p class="lead">Des contrats à long terme, à partir de 3 mois, pour disposer d'un véhicule prêt à rouler sans immobiliser de trésorerie. Pour tous les professionnels : artisans, indépendants, commerçants, TPE et PME.</p>
       <div class="price"><b>1 300 €</b><span>HT par mois et par véhicule</span></div>
       <ul>
         <li>Contrats longue durée, 3 mois minimum, renouvelables</li>
@@ -144,7 +144,7 @@ a.btn,a.btn:hover,button.btn{color:#0f2a44}
 <section class="band flotte" id="flotte" aria-labelledby="t-flotte">
   <div class="wrap">
     <div class="head">
-      <div><h2 id="t-flotte">Notre flotte</h2><p>Chaque véhicule est loué à une seule entreprise sur toute la durée du contrat. Si un véhicule est déjà loué, vous pouvez le réserver pour sa prochaine date de disponibilité.</p></div>
+      <div><h2 id="t-flotte">Notre flotte</h2><p>Chaque véhicule est loué à un seul client sur toute la durée du contrat. Si un véhicule est déjà loué, vous pouvez le réserver pour sa prochaine date de disponibilité.</p></div>
       <p class="note" id="fleet-src">Véhicules et caractéristiques donnés à titre d'exemple</p>
     </div>
     <div class="cards" id="cards"></div>
@@ -189,10 +189,10 @@ details p{margin:10px 0 0;color:var(--soft)}
       <table>
         <tr><th scope="row">Loyer</th><td>1 300 € HT par mois et par véhicule</td></tr>
         <tr><th scope="row">Durée</th><td>3 mois minimum, renouvelable</td></tr>
-        <tr><th scope="row">Clients</th><td>Entreprises, artisans, indépendants (SIREN requis)</td></tr>
+        <tr><th scope="row">Clients</th><td>Professionnels : artisans, indépendants, commerçants, TPE et PME (SIREN requis)</td></tr>
         <tr><th scope="row">Zone</th><td>Paris et Île-de-France</td></tr>
         <tr><th scope="row">Énergie</th><td>100 % électrique</td></tr>
-        <tr><th scope="row">Documents au contrat</th><td>Kbis, pièce d'identité et permis des conducteurs</td></tr>
+        <tr><th scope="row">Documents au contrat</th><td>Justificatif d'immatriculation (Kbis ou extrait RNE), pièce d'identité, permis des conducteurs</td></tr>
       </table>
     </div>
     <div>
@@ -247,12 +247,12 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err)}
 
     <form id="f" novalidate>
       <fieldset>
-        <legend>Votre entreprise</legend>
+        <legend>Votre activité</legend>
         <div class="grid">
-          <div class="full"><label for="societe">Raison sociale <i>*</i></label><input id="societe" name="societe" autocomplete="organization" required></div>
+          <div class="full"><label for="societe">Raison sociale ou nom commercial <i>*</i></label><input id="societe" name="societe" autocomplete="organization" required></div>
           <div><label for="siren">SIREN ou SIRET <i>*</i></label><input id="siren" name="siren" inputmode="numeric" required><div class="hint">9 ou 14 chiffres</div></div>
           <div><label for="activite">Activité</label><input id="activite" name="activite" placeholder="Plomberie, livraison…"></div>
-          <div class="full"><label for="adresse">Adresse du siège <i>*</i></label><input id="adresse" name="adresse" autocomplete="street-address" required></div>
+          <div class="full"><label for="adresse">Adresse professionnelle <i>*</i></label><input id="adresse" name="adresse" autocomplete="street-address" required></div>
         </div>
       </fieldset>
       <fieldset>
@@ -328,7 +328,7 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err)}
       <h3>Responsable du traitement</h3>
       <p>Utilimove, joignable à contact@utilimove.fr.</p>
       <h3>Données collectées</h3>
-      <p>Via le formulaire de demande de réservation : raison sociale, SIREN ou SIRET, adresse du siège, activité, nom, fonction, e-mail et téléphone du contact, ainsi que les détails de la demande (véhicule, date de début, durée, message).</p>
+      <p>Via le formulaire de demande de réservation : raison sociale ou nom commercial, SIREN ou SIRET, adresse professionnelle, activité, nom, fonction, e-mail et téléphone du contact, ainsi que les détails de la demande (véhicule, date de début, durée, message).</p>
       <h3>Finalités et base légale</h3>
       <p>Ces données servent à répondre à votre demande, vérifier la disponibilité, établir le contrat de location et en assurer le suivi. Le traitement repose sur des mesures précontractuelles prises à votre demande, puis sur l'exécution du contrat.</p>
       <h3>Destinataires</h3>
@@ -343,9 +343,9 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err)}
 
     <details id="cgl"><summary>Conditions générales de location</summary>
       <h3>1. Objet</h3>
-      <p>Les présentes conditions encadrent la location longue durée, sans chauffeur, de véhicules utilitaires électriques par Utilimove à des clients professionnels. Elles complètent le contrat de location signé pour chaque véhicule, qui prévaut en cas de contradiction.</p>
+      <p>Les présentes conditions encadrent la location longue durée, sans chauffeur, de véhicules utilitaires électriques par Utilimove à des professionnels (sociétés, entrepreneurs individuels, artisans, commerçants). Elles complètent le contrat de location signé pour chaque véhicule, qui prévaut en cas de contradiction.</p>
       <h3>2. Réservation et formation du contrat</h3>
-      <p>La demande faite sur le site ne vaut pas engagement. La location est ferme après signature du contrat et des présentes conditions, remise des documents demandés (Kbis de moins de 3 mois, pièce d'identité du signataire, permis de chaque conducteur) et paiement du premier loyer et du dépôt de garantie.</p>
+      <p>La demande faite sur le site ne vaut pas engagement. La location est ferme après signature du contrat et des présentes conditions, remise des documents demandés (Kbis ou extrait RNE de moins de 3 mois, pièce d'identité du signataire, permis de chaque conducteur) et paiement du premier loyer et du dépôt de garantie.</p>
       <h3>3. Durée</h3>
       <p>La durée minimale est de 3 mois. À l'échéance, la location peut être prolongée par avenant ou se poursuivre par tacite reconduction mensuelle avec un préavis de <span class="todo">nombre</span> jours.</p>
       <h3>4. Loyer et paiement</h3>
@@ -443,9 +443,9 @@ $("#vehicule").addEventListener("change", syncDate);
 $("#duree").addEventListener("change", syncEstimate);
 
 const rules = {
-  societe: v => v.trim() ? "" : "Indiquez la raison sociale.",
+  societe: v => v.trim() ? "" : "Indiquez la raison sociale ou le nom commercial.",
   siren: v => /^(\d{9}|\d{14})$/.test(v.replace(/\s/g, "")) ? "" : "Le SIREN compte 9 chiffres, le SIRET 14.",
-  adresse: v => v.trim() ? "" : "Indiquez l'adresse du siège.",
+  adresse: v => v.trim() ? "" : "Indiquez l'adresse professionnelle.",
   vehicule: v => v ? "" : "Choisissez un véhicule.",
   debut: v => !v ? "Choisissez une date." : v < minStart() ? "Le véhicule est disponible à partir du " + fmtDay(minStart()) + "." : "",
   nom: v => v.trim() ? "" : "Indiquez le nom du signataire.",
