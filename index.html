@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Utilimove</title>
+<meta name="description" content="Utilimove : location longue durée d'utilitaires électriques pour les professionnels. Demande de réservation en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday pro, sobre et direct, pour des artisans et PME
+   IDEA la fiche de location d'un loueur : flotte, conditions, bon de réservation
+   PICTURE un utilitaire électrique compact en recharge, de profil, sur fond bleu nuit
+   COLOUR bleu nuit #0F2A44 dominant, blanc, jaune signal #FFD23F pour l'action
+   TYPE Space Grotesk (celle du logo) + Inter
+   LAYOUT bandeau bleu : titre et prix à gauche, utilitaire à droite ; mobile : titre, dessin, bouton */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#0f2a44,#e8eef5);--soft:light-dark(#4a5868,#a9b7c6);--panel:light-dark(#f2f5f8,#12233a);--line:light-dark(#d5dde5,#24395a);--navy:#0f2a44;--sig:#ffd23f;--ok:light-dark(#1d7a4c,#5fd39a);--err:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);text-wrap:balance}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:0;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;background:var(--sig);color:#0f2a44}
+a.btn,a.btn:hover,button.btn{color:#0f2a44}
+.btn:hover{filter:brightness(1.05)}.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.logo{display:inline-flex;align-items:center;font:700 26px "Space Grotesk",sans-serif;letter-spacing:-.03em;color:inherit;text-decoration:none}
+.logo svg{width:.74em;height:.74em;margin:0 .02em;transform:translateY(.09em)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff1f}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.top nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.top nav a{color:#dfe7ef;text-decoration:none;font-weight:500}.top nav a:hover{color:#fff}
+.top nav a.btn,.top nav a.btn:hover{color:#0f2a44}
+.top .btn{min-height:42px;padding:0 16px}
+@media(max-width:720px){.top nav a.hide{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Utilimove, accueil">Utilim<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="6"/><path d="M13 20h12m-5-5.5 5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ve</a>
+    <nav aria-label="Navigation principale">
+      <a class="hide" href="#flotte">Flotte</a>
+      <a class="hide" href="#fonctionnement">Fonctionnement</a>
+      <a class="hide" href="#conditions">Conditions</a>
+      <a class="btn" href="#reserver">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(36px,4.6vw,56px);text-wrap:balance}
+.hero p.lead{font-size:18px;color:#cfdae6;max-width:34em;margin:18px 0 26px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.price b{font:700 clamp(40px,5vw,60px)/1 "Space Grotesk",sans-serif;color:var(--sig);white-space:nowrap}
+.price span{color:#cfdae6}
+.hero ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:8px}
+.hero li{display:flex;gap:10px;align-items:baseline}.hero li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--sig);transform:translateY(-2px)}
+.hero .copy{padding-bottom:clamp(40px,5vw,72px)}
+.scene{position:relative;aspect-ratio:13/9;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .copy{padding-bottom:0}.scene{order:2;aspect-ratio:16/10}}
+</style>
+<section class="band hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1 id="t-hero">Des utilitaires électriques loués au mois, pour les pros</h1>
+      <p class="lead">Un véhicule prêt à rouler, sans immobiliser de trésorerie. Location longue durée à partir de 3 mois, réservée aux entreprises.</p>
+      <div class="price"><b>1 300 €</b><span>HT par mois et par véhicule</span></div>
+      <ul>
+        <li>Location de 3 mois minimum, renouvelable</li>
+        <li>Paris et Île-de-France, véhicule électrique adapté à la ZFE</li>
+        <li>Une demande en ligne, une réponse personnalisée</li>
+      </ul>
+      <a class="btn" href="#reserver">Faire une demande de réservation</a>
+    </div>
+    <div class="scene" role="img" aria-label="Utilitaire électrique compact branché à une borne de recharge">
+      <svg viewBox="0 0 650 450" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16395c"/><stop offset="1" stop-color="#0f2a44"/></linearGradient>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ee"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc3e6"/><stop offset="1" stop-color="#3f6b96"/></linearGradient>
+          <g id="wheel"><circle r="40" fill="#0a1a2b"/><circle r="24" fill="#c9d3dd"/><circle r="24" fill="none" stroke="#8a9aab" stroke-width="3"/><circle r="7" fill="#5b6c7e"/></g>
+        </defs>
+        <rect width="650" height="450" fill="url(#sky)"/>
+        <g fill="#1b4269">
+          <rect x="20" y="170" width="70" height="230"/><rect x="100" y="120" width="54" height="280"/><rect x="164" y="200" width="88" height="200"/><rect x="262" y="150" width="60" height="250"/><rect x="332" y="215" width="96" height="185"/><rect x="438" y="135" width="64" height="265"/><rect x="512" y="190" width="120" height="210"/>
+        </g>
+        <g fill="#24507d"><rect x="110" y="140" width="10" height="14"/><rect x="132" y="140" width="10" height="14"/><rect x="110" y="170" width="10" height="14"/><rect x="448" y="160" width="10" height="14"/><rect x="470" y="190" width="10" height="14"/><rect x="276" y="175" width="10" height="14"/><rect x="530" y="215" width="10" height="14"/><rect x="560" y="215" width="10" height="14"/></g>
+        <rect y="392" width="650" height="58" fill="#0a1f33"/>
+        <g fill="#24507d"><rect x="30" y="418" width="60" height="6" rx="3"/><rect x="170" y="418" width="60" height="6" rx="3"/><rect x="450" y="418" width="60" height="6" rx="3"/><rect x="590" y="418" width="60" height="6" rx="3"/></g>
+        <!-- borne -->
+        <rect x="46" y="250" width="44" height="146" rx="8" fill="#e9eef3"/><rect x="46" y="250" width="12" height="146" rx="6" fill="#c3ccd6"/>
+        <rect x="56" y="268" width="24" height="16" rx="3" fill="#0f2a44"/><circle cx="68" cy="306" r="6" fill="#ffd23f"/>
+        <path d="M90 318 C140 330 120 392 170 386 S210 300 214 300" fill="none" stroke="#0a1a2b" stroke-width="7" stroke-linecap="round"/>
+        <!-- ombre -->
+        <ellipse cx="400" cy="396" rx="220" ry="12" fill="#06121f" opacity=".7"/>
+        <!-- utilitaire -->
+        <path d="M200 372 V200 Q200 162 238 162 H476 Q498 162 512 180 L566 250 Q606 258 616 290 V362 Q616 376 602 376 H214 Q200 376 200 372Z" fill="url(#body)"/>
+        <path d="M200 330 H616 V362 Q616 376 602 376 H214 Q200 376 200 362Z" fill="#b9c5d2"/>
+        <path d="M238 162 H476 Q498 162 512 180 L520 190 H210 Q216 164 238 162Z" fill="#fff"/>
+        <path d="M486 186 L548 252 H486Z" fill="url(#glass)"/>
+        <path d="M486 186 L500 200 V252 H486Z" fill="#fff" opacity=".25"/>
+        <line x1="478" y1="182" x2="478" y2="352" stroke="#9fb0c2" stroke-width="3"/>
+        <rect x="492" y="270" width="26" height="6" rx="3" fill="#8a9aab"/>
+        <path d="M604 286 h12 v22 h-14z" fill="#ffd23f"/>
+        <rect x="200" y="222" width="10" height="34" rx="3" fill="#ff8a6a"/>
+        <path d="M330 220 L300 280 H330 L318 324 L364 256 H334 L348 220Z" fill="#ffd23f"/>
+        <rect x="206" y="294" width="12" height="16" rx="3" fill="#0a1a2b"/>
+        <use href="#wheel" x="290" y="372"/><use href="#wheel" x="530" y="372"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.flotte .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.flotte .head p{margin:8px 0 0;color:var(--soft);max-width:40em}
+.note{font-size:13px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.card .pic{background:var(--panel);padding:18px 18px 8px;display:flex;justify-content:center}
+.card .pic svg{width:100%;max-width:260px;height:auto}
+.card .in{padding:18px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card h3{font-size:22px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:4px 10px;border-radius:99px;width:fit-content}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.on{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.pill.off{color:var(--soft);background:var(--panel)}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.specs div{background:var(--panel);border-radius:8px;padding:8px 10px}
+.specs dt{font-size:13px;color:var(--soft)}.specs dd{margin:0;font-weight:600;white-space:nowrap}
+.card .btn{margin-top:auto;width:100%}
+.card .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+<section class="band flotte" id="flotte" aria-labelledby="t-flotte">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 id="t-flotte">Notre flotte</h2><p>Chaque véhicule est loué à une seule entreprise sur toute la durée du contrat. Si un véhicule est déjà loué, vous pouvez le réserver pour sa prochaine date de disponibilité.</p></div>
+      <p class="note" id="fleet-src">Véhicules et caractéristiques donnés à titre d'exemple</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;counter-reset:s}
+.step{background:var(--bg);border-radius:14px;padding:22px;border:1px solid var(--line)}
+.step .n{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--sig);font:700 20px "Space Grotesk",sans-serif;margin-bottom:14px}
+.step h3{font-size:20px;margin-bottom:8px}.step p{margin:0;color:var(--soft)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band how" id="fonctionnement" aria-labelledby="t-how">
+  <div class="wrap">
+    <h2 id="t-how">Comment ça marche</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Vous faites une demande</h3><p>Choisissez un véhicule, une date de début et une durée. Le formulaire prend deux minutes.</p></div>
+      <div class="step"><div class="n">2</div><h3>On valide ensemble</h3><p>Nous vérifions la disponibilité et revenons vers vous pour confirmer les détails : date de remise, conducteurs, documents.</p></div>
+      <div class="step"><div class="n">3</div><h3>Signature et mise à disposition</h3><p>Vous recevez le contrat et les conditions générales à signer en ligne, puis le véhicule vous est remis.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cond .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cond table{width:100%;border-collapse:collapse;margin-top:22px}
+.cond th,.cond td{text-align:left;padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.cond th{font-weight:500;color:var(--soft);width:42%;padding-right:16px}
+.cond td{font-weight:600}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details:first-of-type{margin-top:22px}
+summary{cursor:pointer;font-weight:600;list-style-position:outside}
+details p{margin:10px 0 0;color:var(--soft)}
+@media(max-width:860px){.cond .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band cond" id="conditions" aria-labelledby="t-cond">
+  <div class="wrap">
+    <div>
+      <h2 id="t-cond">Conditions de location</h2>
+      <table>
+        <tr><th scope="row">Loyer</th><td>1 300 € HT par mois et par véhicule</td></tr>
+        <tr><th scope="row">Durée</th><td>3 mois minimum, renouvelable</td></tr>
+        <tr><th scope="row">Clients</th><td>Entreprises, artisans, indépendants (SIREN requis)</td></tr>
+        <tr><th scope="row">Zone</th><td>Paris et Île-de-France</td></tr>
+        <tr><th scope="row">Énergie</th><td>100 % électrique</td></tr>
+        <tr><th scope="row">Documents au contrat</th><td>Kbis, pièce d'identité et permis des conducteurs</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Questions fréquentes</h2>
+      <details><summary>La demande m'engage-t-elle ?</summary><p>Non. C'est une demande de réservation. Elle devient ferme seulement après la signature du contrat et des conditions générales de location.</p></details>
+      <details><summary>Puis-je louer en tant que particulier ?</summary><p>Non, Utilimove loue uniquement aux professionnels. Un numéro SIREN est demandé dans le formulaire.</p></details>
+      <details><summary>Que se passe-t-il après 3 mois ?</summary><p>Vous pouvez prolonger la location. Nous en parlons ensemble avant la fin du contrat.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.book{background:var(--navy);color:#fff}
+.book .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.book .side p{color:#cfdae6}
+.book .side{position:sticky;top:96px}
+.est{margin-top:22px;background:#ffffff12;border-radius:14px;padding:18px}
+.est small{display:block;color:#cfdae6;font-size:14px}
+.est b{display:block;font:700 34px/1.1 "Space Grotesk",sans-serif;color:var(--sig);margin:6px 0 2px;white-space:nowrap}
+form,.done{background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(18px,3vw,32px)}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font:700 20px "Space Grotesk",sans-serif;margin-bottom:14px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+label i{color:var(--err);font-style:normal}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+textarea{min-height:96px;resize:vertical}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err)}
+.err{color:var(--err);font-size:14px;margin-top:4px;min-height:0}
+.hint{color:var(--soft);font-size:13px;margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--navy)}
+.hp{position:absolute;left:-9999px}
+.send{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.send .btn{background:var(--navy);color:#fff;min-width:240px}
+:root[data-theme=dark] .send .btn{background:var(--sig);color:#0f2a44}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .send .btn{background:var(--sig);color:#0f2a44}}
+.done h3{font-size:28px;margin-bottom:10px}
+.done dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:18px 0}
+.done dt{color:var(--soft)}.done dd{margin:0;font-weight:600}
+@media(max-width:860px){.book .wrap{grid-template-columns:1fr}.book .side{position:static}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.done dl{grid-template-columns:1fr}.done dd{margin-bottom:8px}}
+</style>
+<section class="band book" id="reserver" aria-labelledby="t-book">
+  <div class="wrap">
+    <div class="side">
+      <h2 id="t-book">Demande de réservation</h2>
+      <p>Les informations demandées sont celles qui figureront au contrat. Vous n'aurez pas à les ressaisir au moment de signer.</p>
+      <div class="est" aria-live="polite"><small>Loyer indicatif sur la durée choisie</small><b id="est-total">3 900 € HT</b><small id="est-detail">3 mois × 1 300 € HT</small></div>
+    </div>
+
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>Votre entreprise</legend>
+        <div class="grid">
+          <div class="full"><label for="societe">Raison sociale <i>*</i></label><input id="societe" name="societe" autocomplete="organization" required></div>
+          <div><label for="siren">SIREN ou SIRET <i>*</i></label><input id="siren" name="siren" inputmode="numeric" required><div class="hint">9 ou 14 chiffres</div></div>
+          <div><label for="activite">Activité</label><input id="activite" name="activite" placeholder="Plomberie, livraison…"></div>
+          <div class="full"><label for="adresse">Adresse du siège <i>*</i></label><input id="adresse" name="adresse" autocomplete="street-address" required></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Votre besoin</legend>
+        <div class="grid">
+          <div class="full"><label for="vehicule">Véhicule souhaité <i>*</i></label><select id="vehicule" name="vehicule" required></select></div>
+          <div><label for="debut">Date de début souhaitée <i>*</i></label><input id="debut" name="debut" type="date" required></div>
+          <div><label for="duree">Durée <i>*</i></label><select id="duree" name="duree" required><option value="3">3 mois</option><option value="6">6 mois</option><option value="9">9 mois</option><option value="12">12 mois</option><option value="24">24 mois</option></select></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Contact et signataire</legend>
+        <div class="grid">
+          <div><label for="nom">Nom et prénom <i>*</i></label><input id="nom" name="nom" autocomplete="name" required></div>
+          <div><label for="fonction">Fonction <i>*</i></label><input id="fonction" name="fonction" placeholder="Gérant, président…" required></div>
+          <div><label for="email">E-mail <i>*</i></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div><label for="tel">Téléphone <i>*</i></label><input id="tel" name="tel" type="tel" autocomplete="tel" required></div>
+          <div class="full"><label for="message">Message</label><textarea id="message" name="message" placeholder="Usage prévu, précisions sur votre besoin…"></textarea></div>
+          <div class="full"><label class="check"><input id="rgpd" name="rgpd" type="checkbox" required><span>J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="#confidentialite">politique de confidentialité</a>. <i>*</i></span></label></div>
+        </div>
+      </fieldset>
+      <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="send"><button class="btn" id="go" type="submit">Envoyer ma demande</button><span class="note">Demande sans engagement</span></div>
+      <p class="err" id="form-err" role="alert"></p>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <h3>Demande envoyée</h3>
+      <p>Merci. Nous revenons vers vous pour confirmer la disponibilité et préparer le contrat. Votre référence :</p>
+      <dl id="recap"></dl>
+      <p class="note" id="demo-note" hidden>Prototype : la demande n'a pas été transmise, car le formulaire n'est pas encore relié au Google Sheet.</p>
+      <button class="btn" id="again" type="button">Faire une autre demande</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:#0a1f33;color:#cfdae6}
+.foot .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot .logo{color:#fff}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot a{color:#cfdae6}
+.foot p{margin:8px 0 0;font-size:14px}
+</style>
+<style>
+.legal .wrap{max-width:860px}
+.legal h2{margin-bottom:8px}
+.legal>.wrap>p{color:var(--soft);margin:0 0 18px}
+.legal details{padding:18px 0}
+.legal summary{font:700 20px "Space Grotesk",sans-serif}
+.legal h3{font-size:17px;margin:22px 0 6px;font-family:Inter,sans-serif;letter-spacing:0}
+.legal p,.legal li{color:var(--ink);font-size:15px;max-width:68ch}
+.legal ul{padding-left:20px}
+.todo{background:color-mix(in srgb,var(--sig) 45%,transparent);padding:0 4px;border-radius:4px;font-weight:600;white-space:nowrap}
+</style>
+<section class="band legal" id="legal" aria-labelledby="t-legal">
+  <div class="wrap">
+    <h2 id="t-legal">Informations légales</h2>
+    <p>Projets de textes à compléter et à faire relire avant la mise en ligne. Les champs surlignés restent à remplir.</p>
+
+    <details id="mentions"><summary>Mentions légales</summary>
+      <h3>Éditeur du site</h3>
+      <p>Utilimove, <span class="todo">forme juridique</span> au capital de <span class="todo">montant</span> €, immatriculée au RCS de <span class="todo">ville</span> sous le numéro <span class="todo">SIREN</span>, dont le siège social est situé <span class="todo">adresse de domiciliation</span>. TVA intracommunautaire : <span class="todo">numéro</span>.</p>
+      <p>Contact : contact@utilimove.fr</p>
+      <p>Directeur de la publication : <span class="todo">nom du représentant légal</span>.</p>
+      <h3>Hébergement</h3>
+      <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (service GitHub Pages).</p>
+      <h3>Propriété intellectuelle</h3>
+      <p>Les textes, le logo et les illustrations de ce site appartiennent à Utilimove. Toute reproduction sans autorisation écrite est interdite.</p>
+    </details>
+
+    <details id="confidentialite"><summary>Politique de confidentialité</summary>
+      <h3>Responsable du traitement</h3>
+      <p>Utilimove, joignable à contact@utilimove.fr.</p>
+      <h3>Données collectées</h3>
+      <p>Via le formulaire de demande de réservation : raison sociale, SIREN ou SIRET, adresse du siège, activité, nom, fonction, e-mail et téléphone du contact, ainsi que les détails de la demande (véhicule, date de début, durée, message).</p>
+      <h3>Finalités et base légale</h3>
+      <p>Ces données servent à répondre à votre demande, vérifier la disponibilité, établir le contrat de location et en assurer le suivi. Le traitement repose sur des mesures précontractuelles prises à votre demande, puis sur l'exécution du contrat.</p>
+      <h3>Destinataires</h3>
+      <p>Les données sont réservées aux associés d'Utilimove. Elles sont stockées dans Google Workspace (Google), qui agit comme sous-traitant, et peuvent être transmises au prestataire de signature électronique au moment du contrat.</p>
+      <h3>Durée de conservation</h3>
+      <p>Demande sans suite : 3 ans après le dernier contact. Client : durée du contrat, puis 5 ans pour les besoins de preuve, et 10 ans pour les pièces comptables.</p>
+      <h3>Vos droits</h3>
+      <p>Vous pouvez demander l'accès, la rectification, l'effacement ou la limitation de vos données, ou vous opposer à leur traitement, en écrivant à contact@utilimove.fr. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+      <h3>Cookies</h3>
+      <p>Ce site ne dépose pas de cookie de mesure d'audience sans votre accord.</p>
+    </details>
+
+    <details id="cgl"><summary>Conditions générales de location</summary>
+      <h3>1. Objet</h3>
+      <p>Les présentes conditions encadrent la location longue durée, sans chauffeur, de véhicules utilitaires électriques par Utilimove à des clients professionnels. Elles complètent le contrat de location signé pour chaque véhicule, qui prévaut en cas de contradiction.</p>
+      <h3>2. Réservation et formation du contrat</h3>
+      <p>La demande faite sur le site ne vaut pas engagement. La location est ferme après signature du contrat et des présentes conditions, remise des documents demandés (Kbis de moins de 3 mois, pièce d'identité du signataire, permis de chaque conducteur) et paiement du premier loyer et du dépôt de garantie.</p>
+      <h3>3. Durée</h3>
+      <p>La durée minimale est de 3 mois. À l'échéance, la location peut être prolongée par avenant ou se poursuivre par tacite reconduction mensuelle avec un préavis de <span class="todo">nombre</span> jours.</p>
+      <h3>4. Loyer et paiement</h3>
+      <p>Le loyer est de 1 300 € HT par mois et par véhicule, payable mensuellement et d'avance par <span class="todo">prélèvement ou virement</span>. Tout retard entraîne des pénalités au taux légal et l'indemnité forfaitaire de 40 € pour frais de recouvrement prévue par le Code de commerce.</p>
+      <h3>5. Dépôt de garantie</h3>
+      <p>Un dépôt de garantie de <span class="todo">montant</span> € est versé à la signature. Il est restitué dans un délai de <span class="todo">nombre</span> jours après la restitution du véhicule, déduction faite des sommes dues.</p>
+      <h3>6. Kilométrage</h3>
+      <p>Le loyer comprend un forfait de <span class="todo">nombre</span> km par mois. Chaque kilomètre supplémentaire est facturé <span class="todo">montant</span> € HT.</p>
+      <h3>7. Utilisation du véhicule</h3>
+      <ul>
+        <li>Le véhicule est conduit uniquement par les conducteurs déclarés, titulaires d'un permis B valide.</li>
+        <li>Il est utilisé pour l'activité professionnelle du locataire, dans le respect du Code de la route et de la charge utile.</li>
+        <li>La sous-location et le prêt à un tiers sont interdits.</li>
+        <li>Le locataire assure la recharge du véhicule.</li>
+      </ul>
+      <h3>8. Assurance et sinistres</h3>
+      <p>Le véhicule est assuré par <span class="todo">Utilimove ou le locataire</span>. Tout sinistre est déclaré à Utilimove sous 48 heures. La franchise restant à la charge du locataire est de <span class="todo">montant</span> €.</p>
+      <h3>9. Entretien</h3>
+      <p>L'entretien courant prévu par le constructeur est à la charge d'<span class="todo">Utilimove ou du locataire</span>. Le locataire signale sans délai tout voyant d'alerte ou dysfonctionnement.</p>
+      <h3>10. Amendes et péages</h3>
+      <p>Les contraventions, péages et frais de fourrière pendant la location sont à la charge du locataire. Utilimove désigne le conducteur auprès des autorités, conformément à la loi.</p>
+      <h3>11. Restitution</h3>
+      <p>Le véhicule est restitué à la date et au lieu convenus, propre et rechargé à au moins <span class="todo">pourcentage</span> %. Un état des lieux contradictoire est fait à la remise et à la restitution. Les dégâts au-delà de l'usure normale sont facturés.</p>
+      <h3>12. Résiliation</h3>
+      <p>En cas de défaut de paiement ou de manquement grave, Utilimove peut résilier le contrat 8 jours après une mise en demeure restée sans effet, et récupérer le véhicule.</p>
+      <h3>13. Droit applicable</h3>
+      <p>Les présentes conditions sont soumises au droit français. Tout litige relève du tribunal de commerce de <span class="todo">ville</span>.</p>
+    </details>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#" aria-label="Utilimove, accueil">Utilim<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="6"/><path d="M13 20h12m-5-5.5 5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ve</a>
+      <p>Location longue durée d'utilitaires électriques pour les professionnels, à Paris et en Île-de-France.</p>
+      <p>Contact : contact@utilimove.fr</p>
+    </div>
+    <nav aria-label="Informations légales">
+      <a href="#mentions">Mentions légales</a><a href="#cgl">Conditions générales de location</a><a href="#confidentialite">Confidentialité</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+/* ---- Configuration : coller ici l'URL de l'application web Apps Script ---- */
+const CONFIG = { endpoint: "", prix: 1300 };
+
+/* Flotte d'exemple, remplacée par l'onglet "Flotte" du Google Sheet une fois l'endpoint renseigné */
+let fleet = [
+  { id: "UM-01", modele: "Renault Kangoo Van E-Tech", volume: "3,3 m³", autonomie: "≈ 285 km", charge: "≈ 600 kg", statut: "disponible", dispo: "" },
+  { id: "UM-02", modele: "Citroën ë-Berlingo Van", volume: "3,8 m³", autonomie: "≈ 275 km", charge: "≈ 750 kg", statut: "loue", dispo: "2027-03-01" }
+];
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const eur = n => n.toLocaleString("fr-FR") + " € HT";
+const pad = n => String(n).padStart(2, "0");
+const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const parseDay = s => { const [y, m, d] = String(s).split("-").map(Number); return y ? new Date(y, m - 1, d) : null; };
+const fmtDay = s => { const d = parseDay(s); return d ? d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : ""; };
+const isFree = v => v.statut === "disponible" || (v.dispo && v.dispo <= todayStr());
+
+const vanIcon = '<svg viewBox="0 0 260 120" aria-hidden="true"><ellipse cx="140" cy="108" rx="110" ry="6" fill="currentColor" opacity=".12"/><path d="M20 96V40q0-16 16-16h120q11 0 18 9l27 34q20 4 25 20v9q0 7-7 7H27q-7 0-7-7z" fill="#0f2a44"/><path d="M162 32l30 36h-30z" fill="#9fc3e6"/><path d="M84 44l-14 28h14l-6 22 22-32H86l7-18z" fill="#ffd23f"/><circle cx="66" cy="100" r="16" fill="#0a1a2b"/><circle cx="66" cy="100" r="7" fill="#c9d3dd"/><circle cx="190" cy="100" r="16" fill="#0a1a2b"/><circle cx="190" cy="100" r="7" fill="#c9d3dd"/></svg>';
+
+function renderFleet() {
+  $("#cards").innerHTML = fleet.map(v => {
+    const free = isFree(v);
+    const status = free ? '<span class="pill on">Disponible</span>' : '<span class="pill off">Loué, disponible le ' + esc(fmtDay(v.dispo)) + "</span>";
+    return '<article class="card"><div class="pic">' + vanIcon + '</div><div class="in">' + status +
+      "<h3>" + esc(v.modele) + '</h3><dl class="specs"><div><dt>Volume</dt><dd>' + esc(v.volume) + "</dd></div><div><dt>Autonomie</dt><dd>" + esc(v.autonomie) +
+      "</dd></div><div><dt>Charge utile</dt><dd>" + esc(v.charge) + '</dd></div></dl><button type="button" class="btn' + (free ? "" : " ghost") + '" data-pick="' + esc(v.id) + '">' +
+      (free ? "Réserver ce véhicule" : "Réserver pour le " + esc(fmtDay(v.dispo))) + "</button></div></article>";
+  }).join("");
+  $("#vehicule").innerHTML = '<option value="">Choisir un véhicule</option>' + fleet.map(v =>
+    '<option value="' + esc(v.id) + '">' + esc(v.modele) + (isFree(v) ? "" : " (disponible le " + esc(fmtDay(v.dispo)) + ")") + "</option>").join("") +
+    '<option value="indifferent">Peu importe, le premier disponible</option>';
+}
+
+function minStart() {
+  const v = fleet.find(x => x.id === $("#vehicule").value);
+  const t = todayStr();
+  return v && !isFree(v) && v.dispo > t ? v.dispo : t;
+}
+function syncDate() { const m = minStart(); $("#debut").min = m; if (!$("#debut").value || $("#debut").value < m) $("#debut").value = m; }
+function syncEstimate() { const n = Number($("#duree").value) || 3; $("#est-total").textContent = eur(n * CONFIG.prix); $("#est-detail").textContent = n + " mois × " + eur(CONFIG.prix); }
+
+$("#cards").addEventListener("click", e => {
+  const b = e.target.closest("[data-pick]"); if (!b) return;
+  $("#vehicule").value = b.dataset.pick; syncDate(); setErr("vehicule", "");
+  $("#reserver").scrollIntoView(); $("#vehicule").focus({ preventScroll: true });
+});
+$("#vehicule").addEventListener("change", syncDate);
+$("#duree").addEventListener("change", syncEstimate);
+
+const rules = {
+  societe: v => v.trim() ? "" : "Indiquez la raison sociale.",
+  siren: v => /^(\d{9}|\d{14})$/.test(v.replace(/\s/g, "")) ? "" : "Le SIREN compte 9 chiffres, le SIRET 14.",
+  adresse: v => v.trim() ? "" : "Indiquez l'adresse du siège.",
+  vehicule: v => v ? "" : "Choisissez un véhicule.",
+  debut: v => !v ? "Choisissez une date." : v < minStart() ? "Le véhicule est disponible à partir du " + fmtDay(minStart()) + "." : "",
+  nom: v => v.trim() ? "" : "Indiquez le nom du signataire.",
+  fonction: v => v.trim() ? "" : "Indiquez la fonction du signataire.",
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Adresse e-mail invalide.",
+  tel: v => v.replace(/[^\d]/g, "").length >= 9 ? "" : "Numéro de téléphone invalide.",
+  rgpd: (v, el) => el.checked ? "" : "Votre accord est nécessaire pour traiter la demande."
+};
+function setErr(id, msg) {
+  const el = $("#" + id); const box = el.closest("div"); let e = box.querySelector(".err");
+  if (!e) { e = document.createElement("div"); e.className = "err"; e.id = id + "-err"; box.appendChild(e); }
+  e.textContent = msg; el.setAttribute("aria-invalid", msg ? "true" : "false");
+  if (msg) el.setAttribute("aria-describedby", e.id); else el.removeAttribute("aria-describedby");
+}
+for (const id in rules) $("#" + id).addEventListener("blur", e => { if (e.target.value || e.target.type === "checkbox") setErr(id, rules[id](e.target.value, e.target)); });
+
+const ref = () => { const d = new Date(); return "UM-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); };
+
+$("#f").addEventListener("submit", async e => {
+  e.preventDefault();
+  let first = null;
+  for (const id in rules) { const el = $("#" + id); const m = rules[id](el.value, el); setErr(id, m); if (m && !first) first = el; }
+  if (first) { $("#form-err").textContent = "Vérifiez les champs signalés."; first.focus(); return; }
+  $("#form-err").textContent = "";
+  if ($("#website").value) return;
+  const data = Object.fromEntries(new FormData($("#f")));
+  delete data.website;
+  const v = fleet.find(x => x.id === data.vehicule);
+  data.reference = ref();
+  data.vehicule_libelle = v ? v.modele : "Premier disponible";
+  data.siren = data.siren.replace(/\s/g, "");
+  data.loyer_mensuel_ht = CONFIG.prix;
+  data.rgpd = "oui";
+  data.page = location.href;
+  const btn = $("#go"); btn.disabled = true; btn.textContent = "Envoi en cours…";
+  let demo = !CONFIG.endpoint;
+  try {
+    if (!demo) await fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    try { (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", lead_type: "reservation", vehicule: data.vehicule, duree_mois: Number(data.duree), value: Number(data.duree) * CONFIG.prix, currency: "EUR" }); } catch (_) {}
+    const rows = [["Référence", data.reference], ["Société", data.societe], ["Véhicule", data.vehicule_libelle], ["Début", fmtDay(data.debut)], ["Durée", data.duree + " mois"], ["Contact", data.nom + ", " + data.email]];
+    $("#recap").innerHTML = rows.map(r => "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>").join("");
+    $("#demo-note").hidden = !demo;
+    $("#f").hidden = true; $("#done").hidden = false; $("#done").focus();
+  } catch (err) {
+    $("#form-err").textContent = "L'envoi a échoué. Réessayez, ou écrivez-nous à contact@utilimove.fr.";
+  } finally { btn.disabled = false; btn.textContent = "Envoyer ma demande"; }
+});
+$("#again").addEventListener("click", () => { $("#f").reset(); syncDate(); syncEstimate(); $("#done").hidden = true; $("#f").hidden = false; $("#societe").focus(); });
+
+async function loadFleet() {
+  if (!CONFIG.endpoint) return;
+  try {
+    const r = await fetch(CONFIG.endpoint + "?action=flotte");
+    const j = await r.json();
+    if (Array.isArray(j.flotte) && j.flotte.length) { fleet = j.flotte.map(x => ({ ...x, dispo: String(x.dispo || "").slice(0, 10) })); $("#fleet-src").hidden = true; renderFleet(); syncDate(); }
+  } catch (_) {}
+}
+
+function openLegal(id) { const d = document.getElementById(id); if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); } }
+document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && ["mentions", "confidentialite", "cgl"].includes(a.getAttribute("href").slice(1))) { e.preventDefault(); openLegal(a.getAttribute("href").slice(1)); } });
+openLegal(location.hash.slice(1));
+
+renderFleet(); syncDate(); syncEstimate(); loadFleet();
+}
+</script>
+</body>
+</html>
