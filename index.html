@@ -30,8 +30,48 @@ a.btn,a.btn:hover,button.btn{color:#0f2a44}
 .logo svg{width:.74em;height:.74em;margin:0 .02em;transform:translateY(.09em)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<meta name="robots" content="noindex, nofollow">
+<script>try{if(localStorage.getItem("um-ok")!=="1")document.documentElement.classList.add("lock")}catch(e){document.documentElement.classList.add("lock")}</script>
+<style>
+html.lock body>*:not(#gate){display:none!important}
+#gate{display:none}
+html.lock #gate{display:grid;place-items:center;min-height:100vh;padding:24px 16px;background:#0f2a44;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif}
+#gate form{width:min(100%,380px);display:grid;gap:14px;background:transparent;padding:0;color:#fff}
+#gate .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#gate .logo{font-size:32px;color:#fff;margin-bottom:6px}
+#gate p{margin:0;color:#cfdae6}
+#gate input{min-height:48px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff12;color:#fff;font-size:16px;padding:10px 12px}
+#gate button{min-height:48px;border:0;border-radius:10px;background:#12b76a;color:#0f2a44;font:600 16px Inter,sans-serif;cursor:pointer}
+#gate .gerr{color:#ff9a8f;min-height:1.5em;font-size:14px}
+</style>
 </head>
 <body>
+<div id="gate">
+  <form id="gate-f" autocomplete="off">
+    <span class="logo">utilim<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="6"/><path d="M13 20h12m-5-5.5 5.5 5.5-5.5 5.5" fill="none" stroke="#12b76a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ve</span>
+    <p>Site en préparation. Saisissez le code d'accès.</p>
+    <label for="gate-code" class="sr">Code d'accès</label>
+    <input id="gate-code" type="password" required autofocus>
+    <button type="submit">Entrer</button>
+    <span class="gerr" id="gate-err" role="alert"></span>
+  </form>
+</div>
+<script>
+{
+  const HASH = "07494d39343ac87078da3f643940218d0afe0fd35470f161a960675ad11fa5d7";
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  document.getElementById("gate-f").addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = document.getElementById("gate-code").value.trim();
+    let ok = false;
+    try { ok = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v))) === HASH; } catch (_) {}
+    if (!ok) { document.getElementById("gate-err").textContent = "Code incorrect."; return; }
+    try { localStorage.setItem("um-ok", "1"); } catch (_) {}
+    document.documentElement.classList.remove("lock");
+  });
+}
+</script>
+
 
 <style>
 .top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff1f}
